@@ -3,6 +3,7 @@ import { formatCents, splitEvenly } from "@/lib/money";
 import { PAYMENT_METHOD_LABELS } from "@/lib/types";
 import type { ActivityItem } from "@/lib/queries";
 import { Card, CardContent } from "@/components/ui/card";
+import { DeleteExpenseButton } from "./delete-expense-button";
 
 export function ActivityRow({
   item,
@@ -40,6 +41,11 @@ export function ActivityRow({
               {formatCents(perPerson)} each
             </div>
           </div>
+          <DeleteExpenseButton
+            expenseId={exp.id}
+            description={exp.description}
+            amount={formatCents(exp.amount_cents)}
+          />
         </CardContent>
       </Card>
     );
